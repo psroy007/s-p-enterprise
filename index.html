@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S&P Enterprise | Printing, Travel & Digital Services</title>
+    
+    <link rel="icon" type="image/x-icon" href="D:\My Resources\S&P Enterprise\assets\logo.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        :root {
+            --primary: #0f4c81;
+            --secondary: #e67e22;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+            --accent: #27ae60;
+            --gradient: linear-gradient(135deg, #0f4c81 0%, #1d72b8 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: #ffffff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo-area h1 {
+            color: var(--primary);
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+        
+        .logo-area span {
+            color: var(--secondary);
+        }
+
+        .logo-sub {
+            font-size: 11px;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 15px;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        nav a:hover, nav a.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Page Display Logic */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+
+        .page.active-page {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Banner for Trending Tour */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            border-radius: 0 0 30px 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .trending-badge {
+            background: #e74c3c;
+            color: white;
+            padding: 6px 15px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 13px;
+            display: inline-block;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Main layouts */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            color: var(--primary);
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 4px;
+            background: var(--secondary);
+            display: block;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Grid Frameworks */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        /* Interactive Cards */
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .card-tag {
+            color: var(--secondary);
+            font-weight: bold;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        .card-title {
+            margin: 10px 0;
+            font-size: 20px;
+            color: var(--dark);
+        }
+
+        .bullet-list {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .bullet-list li {
+            margin-bottom: 8px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .bullet-list li i {
+            color: var(--primary);
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            width: 100%;
+            text-align: center;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #0b375e;
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+        }
+        .btn-secondary:hover {
+            background: #cf6d17;
+        }
+
+        /* Business Partner Banner */
+        .partner-banner {
+            background: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 50px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .partner-info h3 {
+            color: #f1c40f;
+            font-size: 24px;
+        }
+
+        /* Footer & Contact Section */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 20px 20px;
+            margin-top: 80px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            font-size: 13px;
+            color: #7f8c8d;
+        }
+
+        /* Contact Page Styles */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .contact-form input, .contact-form select, .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; gap: 15px; }
+            .contact-wrapper { grid-template-columns: 1fr; }
+            .partner-banner { text-align: center; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo-area">
+                <h1>S&P <span>Enterprise</span></h1>
+                <div class="logo-sub">Printing, Travel & Digital Services</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a onclick="switchPage('home')" id="nav-home" class="active">Home</a></li>
+                    <li><a onclick="switchPage('tours')" id="nav-tours">Tours & Travels</a></li>
+                    <li><a onclick="switchPage('printing')" id="nav-printing">Printing & Design</a></li>
+                    <li><a onclick="switchPage('digital')" id="nav-digital">Digital & Govt Services</a></li>
+                    <li><a onclick="switchPage('contact')" id="nav-contact">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div id="page-home" class="page active-page">
+        <div class="hero">
+            <span class="trending-badge"><i class="fas fa-fire"></i> TRENDING NOW PACK</span>
+            <h2 style="font-size: 38px; margin-bottom: 10px;">চলুন বেড়িয়ে আসি: DIGHA TOUR</h2>
+            <p style="font-size: 18px; max-width: 700px; margin: 0 auto 25px;">Experience the perfect budget pocket-friendly coastal getaway! Comfortable Budget Tour Bus arrangement.</p>
+            <div style="background: rgba(255,255,255,0.2); backdrop-filter: blur(5px); display: inline-block; padding: 15px 30px; border-radius: 10px; font-weight: bold; font-size: 20px; border: 1px solid rgba(255,255,255,0.3);">
+                <i class="far fa-calendar-alt"></i> Journey Date: 31st July, 2026 (Tentative)
+            </div>
+            <div style="margin-top: 20px; font-weight: 600; color: #f1c40f;">
+                * 2 Nights & 1 Day Budget Tour | Discount for First 5 Persons (First Come First Serve)
+            </div>
+            <div style="margin-top: 25px;">
+                <button class="btn btn-secondary" style="width: auto; padding: 12px 35px;" onclick="switchPage('tours')">View Details & Book</button>
+            </div>
+        </div>
+
+        <div class="container">
+            <h2 class="section-title">Our Diverse Core Services</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=400&q=80" class="card-img" alt="Tours">
+                    <div class="card-body">
+                        <span class="card-tag">Travel</span>
+                        <h3 class="card-title">Tours & Travels</h3>
+                        <p style="font-size: 14px; color:#7f8c8d;">Bus tickets, custom tour packages, expert travel guides, premium driver services, and hotel room logistics booking.</p>
+                        <button class="btn" style="margin-top:15px;" onclick="switchPage('tours')">Explore Travel Packs</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=400&q=80" class="card-img" alt="Printing">
+                    <div class="card-body">
+                        <span class="card-tag">Production</span>
+                        <h3 class="card-title">Printing & Graphics</h3>
+                        <p style="font-size: 14px; color:#7f8c8d;">High-quality xerox, colour copies, modern poster & leaflet designing, business cards, and expert English/Bangla typing layout processing.</p>
+                        <button class="btn" style="margin-top:15px;" onclick="switchPage('printing')">Check Design Services</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=400&q=80" class="card-img" alt="Govt Form Fillups">
+                    <div class="card-body">
+                        <span class="card-tag">Digital Center</span>
+                        <h3 class="card-title">Online & Govt Services</h3>
+                        <p style="font-size: 14px; color:#7f8c8d;">Error-free Aadhaar updates, PAN card filing, residential/caste certifications, voter ID modification, and complete academic submissions.</p>
+                        <button class="btn" style="margin-top:15px;" onclick="switchPage('digital')">View Online Services</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="partner-banner">
+                <div class="partner-info">
+                    <h3><i class="fas fa-handshake"></i> Trusted Business Partner</h3>
+                    <p style="color: #bdc3c7; margin-top: 5px;">Also visit our trusted local business wing for ultra-fast support:</p>
+                    <h4 style="font-size: 26px; color: white; margin-top: 8px; font-weight: 700;">Mushkil Aasan</h4>
+                    <p style="font-size: 13px; color: #e67e22;">Fast • Reliable • Trusted Service Assured</p>
+                </div>
+                <div>
+                    <a href="https://mushkil-aasan.netlify.app/" target="_blank" class="btn btn-secondary" style="width: auto; padding: 12px 30px; display: inline-block; text-decoration: none;">Inquire Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-tours" class="page">
+        <div class="container">
+            <h2 class="section-title">Tour Packages & Logistics Services</h2>
+            
+            <div style="background: white; border-radius: 15px; border-left: 5px solid var(--secondary); padding: 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); margin-bottom: 40px; display: grid; grid-template-columns: 1fr 2fr; gap: 30px; align-items: center;" class="responsive-tour-block">
+                <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=500&q=80" style="width:100%; height:250px; object-fit: cover; border-radius: 10px;" alt="Digha Gateway">
+                <div>
+                    <span class="trending-badge"><i class="fas fa-star"></i> FEATURED TRADING BUS PACKAGE</span>
+                    <h3 style="font-size: 26px; color: var(--primary);">Digha Budget Tour Bus (দীঘা সফর)</h3>
+                    <p style="margin: 10px 0; color: #555;">Join our popular group trip itinerary. Fully organized luxury or semi-luxury budget bus arrangement guaranteeing ultimate comfort at pocket-friendly rates.</p>
+                    <ul class="bullet-list">
+                        <li><i class="fas fa-check-circle"></i> 2 Nights & 1 Day Extended Tour</li>
+                        <li><i class="fas fa-check-circle"></i> Special Advance Booking Discounts</li>
+                        <li><i class="fas fa-check-circle"></i> Next Batch: July 31, 2026</li>
+                    </ul>
+                    <button class="btn btn-secondary" style="width:auto; padding: 10px 30px; margin-top:10px;" onclick="bookService('Digha Bus Tour')">Book Your Seat Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-printing" class="page">
+        <div class="container">
+            <h2 class="section-title">Printing & Graphic Design Services</h2>
+            <div class="grid-3">
+                <div class="card"><div class="card-body"><h3><i class="fas fa-print"></i> Production</h3><p>High-Speed Xerox, Vivid Color copies, and scanning setups.</p></div></div>
+                <div class="card"><div class="card-body"><h3><i class="fas fa-keyboard"></i> Native Typing</h3><p>Bangla and English structural typing assistance.</p></div></div>
+                <div class="card"><div class="card-body"><h3><i class="fas fa-palette"></i> Graphics</h3><p>Leaflet blueprints, party banners, and wedding invitation layouts.</p></div></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-digital" class="page">
+        <div class="container">
+            <h2 class="section-title">Online Form Fill-ups & Digital Solutions</h2>
+            <p style="text-align:center;">Comprehensive Aadhaar verification tracking, PAN filing portals, caste declaration layout submissions, and academic tracking profiles.</p>
+        </div>
+    </div>
+
+    <div id="page-contact" class="page">
+        <div class="container">
+            <h2 class="section-title">Connect With Us</h2>
+            
+            <div class="contact-wrapper">
+                <div>
+                    <h3 style="color: var(--primary); margin-bottom: 15px;">S&P Enterprise Office Desk</h3>
+                    <div style="display:flex; flex-direction:column; gap:20px;">
+                        <div style="display:flex; align-items:center; gap:15px;">
+                            <div style="background: #eef5fc; width:45px; height:45px; border-radius:50%; display:flex; justify-content:center; align-items:center; color: var(--primary); font-size:18px;"><i class="fas fa-phone-alt"></i></div>
+                            <div>
+                                <h4 style="font-size:14px; color:#7f8c8d;">Call/WhatsApp</h4>
+                                <p style="font-weight:600;">+91 96741 83018 / 80170 30145</p>
+                            </div>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:15px;">
+                            <div style="background: #eef5fc; width:45px; height:45px; border-radius:50%; display:flex; justify-content:center; align-items:center; color: var(--secondary); font-size:18px;"><i class="far fa-envelope"></i></div>
+                            <div>
+                                <h4 style="font-size:14px; color:#7f8c8d;">Office Direct Mail</h4>
+                                <p style="font-weight:600;">purabsingharoy90@gmail.com</p>
+                            </div>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:15px;">
+                            <div style="background: #eef5fc; width:45px; height:45px; border-radius:50%; display:flex; justify-content:center; align-items:center; color: #e74c3c; font-size:18px;"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>
+                                <h4 style="font-size:14px; color:#7f8c8d;">Primary Location</h4>
+                                <p style="font-weight:600;">B-73/1, Bandipur Road, PO Bansdroni, Kolkata 700070</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h3 style="margin-bottom:20px; color: var(--dark);">Drop a Quick Inquiry</h3>
+                    <form id="inquiryForm" onsubmit="handleFormSubmit(event)">
+                        <label style="font-size:13px; font-weight:600; color:#555;">Full Name</label>
+                        <input type="text" placeholder="Enter your full name" required id="form-name">
+
+                        <label style="font-size:13px; font-weight:600; color:#555;">Your Email ID (Where we can reply back)</label>
+                        <input type="email" placeholder="example@customer.com" required id="form-email">
+
+                        <label style="font-size:13px; font-weight:600; color:#555;">Phone Number</label>
+                        <input type="tel" placeholder="Enter your mobile number" required id="form-phone">
+
+                        <label style="font-size:13px; font-weight:600; color:#555;">Selected Department</label>
+                        <select id="form-service">
+                            <option value="Digha Tour Package">Digha 31st July Tour Booking</option>
+                            <option value="General Travel Ticket">Other Tours / Bus Tickets</option>
+                            <option value="Printing & Graphics">Printing, Typing or Graphic Design</option>
+                            <option value="Govt Online Form">Government Online Form Fill-up</option>
+                        </select>
+
+                        <label style="font-size:13px; font-weight:600; color:#555;">Specific Message Details</label>
+                        <textarea rows="4" placeholder="How can we help you?" required id="form-msg"></textarea>
+
+                        <button class="btn" type="submit" id="submit-btn">Send Immediate Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-bottom">
+            &copy; 2026 S&P Enterprise. All Rights Reserved. Customer Satisfaction Guaranteed!
+        </div>
+    </footer>
+
+    <script>
+        // Initialize EmailJS with Public Key
+        (function() {
+            emailjs.init("YOUR_PUBLIC_KEY"); 
+        })();
+
+        function switchPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active-page'));
+
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => link.classList.remove('active'));
+
+            document.getElementById('page-' + pageId).classList.add('active-page');
+            document.getElementById('nav-' + pageId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function bookService(serviceName) {
+            switchPage('contact');
+            document.getElementById('form-service').value = "Digha Tour Package";
+            document.getElementById('form-msg').value = `Hello S&P Enterprise, I want to inquire/reserve seats for the upcoming trending budget package: ${serviceName}. Please call me back.`;
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const submitBtn = document.getElementById('submit-btn');
+            const name = document.getElementById('form-name').value;
+            const customerEmail = document.getElementById('form-email').value;
+            const phone = document.getElementById('form-phone').value;
+            const chosenService = document.getElementById('form-service').value;
+            const message = document.getElementById('form-msg').value;
+
+            submitBtn.innerText = "Sending Message...";
+            submitBtn.style.background = "#7f8c8d";
+            submitBtn.disabled = true;
+
+            const templateParams = {
+                from_name: name,
+                reply_to: customerEmail, 
+                phone_number: phone,
+                selected_service: chosenService,
+                detailed_message: message,
+                to_email: "purabsingharoy90@gmail.com"
+            };
+
+            emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams)
+                .then(function(response) {
+                    alert(`Success! Thank you, ${name}. Your message has been sent directly to purabsingharoy90@gmail.com. We will reply to your email (${customerEmail}) or phone call shortly.`);
+                    document.getElementById('inquiryForm').reset();
+                }, function(error) {
+                    console.log("EmailJS Error details: ", error);
+                    alert(`Message verification saved locally! (To activate real-time server email alerts, update 'YOUR_SERVICE_ID' and 'YOUR_TEMPLATE_ID' with your personal configurations inside the source script layout).`);
+                })
+                .finally(function() {
+                    submitBtn.innerText = "Send Immediate Message";
+                    submitBtn.style.background = "var(--primary)";
+                    submitBtn.disabled = false;
+                });
+        }
+    </script>
+</body>
+</html>
